@@ -1,0 +1,216 @@
+.bouquetShell {
+  position: relative;
+  height: 28rem;
+  width: 100%;
+  max-width: 44rem;
+  margin: 2rem auto 0;
+  overflow: hidden;
+  border-radius: 1.8rem;
+  background: radial-gradient(circle at 50% 16%, rgba(255, 232, 241, 0.78) 0%, rgba(255, 245, 248, 0.45) 48%, rgba(255, 248, 242, 0.2) 100%);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.flowers {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: scale(0.9);
+  transform-origin: center bottom;
+}
+
+.flower {
+  position: absolute;
+  bottom: 2.3rem;
+  transform-origin: bottom center;
+  z-index: 8;
+  animation-duration: 4s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  --petal-a: #ffd9e6;
+  --petal-b: #e86f97;
+  --stem-height: 16rem;
+}
+
+.flowerLeafs {
+  position: relative;
+  animation: blooming-flower 1.9s backwards;
+}
+
+.flowerLeaf {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 3rem;
+  height: 4.1rem;
+  border-radius: 51% 49% 47% 53% / 44% 45% 55% 69%;
+  background-image: linear-gradient(to top, var(--petal-b), var(--petal-a));
+  transform-origin: bottom center;
+  opacity: 0.95;
+  box-shadow: inset 0 0 0.8rem rgba(255, 255, 255, 0.45);
+}
+
+.flowerLeaf--1 { transform: translate(-10%, 4%) rotateY(34deg) rotateX(-44deg); }
+.flowerLeaf--2 { transform: translate(-50%, -7%) rotateX(38deg); }
+.flowerLeaf--3 { transform: translate(-90%, 2%) rotateY(42deg) rotateX(48deg); }
+.flowerLeaf--4 { transform: translate(-50%, -14%) rotate(8deg) scale(0.8); opacity: 0.7; }
+.flowerLeaf--5 { transform: translate(-50%, -14%) rotate(-8deg) scale(0.8); opacity: 0.7; }
+
+.flowerCenter {
+  position: absolute;
+  left: 50%;
+  top: -0.78rem;
+  transform: translateX(-50%);
+  width: 1.15rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: #fff5c0;
+  box-shadow: 0 0 0.45rem rgba(255, 230, 145, 0.55);
+}
+
+.flower--lily .flowerLeaf {
+  width: 2.1rem;
+  height: 4.2rem;
+  border-radius: 60% 60% 50% 50%;
+  background-image: linear-gradient(to top, #ffe7f2, #fffaff);
+}
+
+.flower--lily .flowerLeaf--1 { transform: translate(-50%, -5%) rotate(56deg); }
+.flower--lily .flowerLeaf--2 { transform: translate(-50%, -5%) rotate(-56deg); }
+.flower--lily .flowerLeaf--3 { transform: translate(-50%, -11%) rotate(0deg); }
+.flower--lily .flowerLeaf--4 { transform: translate(-50%, -8%) rotate(115deg) scale(0.9); }
+.flower--lily .flowerLeaf--5 { transform: translate(-50%, -8%) rotate(-115deg) scale(0.9); }
+
+.flower--daisy .flowerLeaf {
+  width: 1.6rem;
+  height: 3.6rem;
+  border-radius: 70% 70% 40% 40%;
+  background-image: linear-gradient(to top, #ffeef6, #ffffff);
+}
+
+.flower--daisy .flowerLeaf--1 { transform: translate(-50%, -2%) rotate(72deg); }
+.flower--daisy .flowerLeaf--2 { transform: translate(-50%, -2%) rotate(-72deg); }
+.flower--daisy .flowerLeaf--3 { transform: translate(-50%, -8%) rotate(0deg); }
+.flower--daisy .flowerLeaf--4 { transform: translate(-50%, -5%) rotate(36deg); }
+.flower--daisy .flowerLeaf--5 { transform: translate(-50%, -5%) rotate(-36deg); }
+
+.flowerLine {
+  height: var(--stem-height);
+  width: 0.6rem;
+  background-image: linear-gradient(to left, rgba(0, 0, 0, 0.2), transparent, rgba(255, 255, 255, 0.2)), linear-gradient(to top, transparent 10%, #2f8f60, #2f8f60);
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.45);
+  animation: grow-flower-tree 2.9s backwards;
+}
+
+.flowerLineLeaf {
+  --w: 2.15rem;
+  --h: 3.2rem;
+  position: absolute;
+  top: 24%;
+  left: 90%;
+  width: var(--w);
+  height: var(--h);
+  border-top-right-radius: var(--h);
+  border-bottom-left-radius: var(--h);
+  background-image: linear-gradient(to top, rgba(36, 140, 86, 0.45), #39b974);
+}
+
+.flowerLineLeaf--1 { transform: rotate(69deg) rotateY(30deg); }
+.flowerLineLeaf--2 { top: 52%; transform: rotate(69deg) rotateY(30deg); }
+
+.flowerLineLeaf--3,
+.flowerLineLeaf--4 {
+  border-top-right-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-left-radius: var(--h);
+  border-bottom-right-radius: var(--h);
+  left: -340%;
+  top: 20%;
+  transform: rotate(-69deg) rotateY(28deg);
+}
+
+.flowerLineLeaf--4 { top: 50%; }
+
+.flowerLight {
+  position: absolute;
+  bottom: 0;
+  width: 0.42rem;
+  height: 0.42rem;
+  background-color: #ffd8e6;
+  border-radius: 50%;
+  filter: blur(0.12rem);
+  animation: light-ans 4s linear infinite backwards;
+}
+
+.flowerLight:nth-child(odd) { background-color: #ffd0e0; }
+.flowerLight--1 { left: -0.8rem; animation-delay: 1s; }
+.flowerLight--2 { left: 0.8rem; animation-delay: 0.45s; }
+.flowerLight--3 { left: -1.6rem; animation-delay: 0.35s; }
+.flowerLight--4 { left: 1.6rem; animation-delay: 0.9s; }
+
+.burstLayer {
+  position: absolute;
+  left: 50%;
+  bottom: 3.4rem;
+  width: 5.8rem;
+  height: 5rem;
+  transform: translateX(-50%);
+  z-index: 24;
+}
+
+.bundleShadow {
+  position: absolute;
+  left: 50%;
+  bottom: 0.8rem;
+  width: 15.2rem;
+  height: 2.6rem;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(193, 104, 132, 0.35), rgba(193, 104, 132, 0));
+  z-index: 4;
+}
+
+.reducedMotion * {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 640px) {
+  .bouquetShell {
+    height: 22rem;
+  }
+
+  .flowers {
+    transform: scale(0.74);
+  }
+}
+
+@keyframes flowerSway1 { 0%, 100% { transform: translateX(-50%) rotate(34deg) scale(1.06); } 50% { transform: translateX(-50%) rotate(31deg) scale(1.06); } }
+@keyframes flowerSway2 { 0%, 100% { transform: translateX(-50%) rotate(25deg) scale(1.01); } 50% { transform: translateX(-50%) rotate(22deg) scale(1.01); } }
+@keyframes flowerSway3 { 0%, 100% { transform: translateX(-50%) rotate(15deg) scale(1.03); } 50% { transform: translateX(-50%) rotate(12deg) scale(1.03); } }
+@keyframes flowerSway4 { 0%, 100% { transform: translateX(-50%) rotate(7deg) scale(1.1); } 50% { transform: translateX(-50%) rotate(4deg) scale(1.1); } }
+@keyframes flowerSway5 { 0%, 100% { transform: translateX(-50%) rotate(0deg) scale(1.12); } 50% { transform: translateX(-50%) rotate(-2deg) scale(1.12); } }
+@keyframes flowerSway6 { 0%, 100% { transform: translateX(-50%) rotate(-7deg) scale(1.02); } 50% { transform: translateX(-50%) rotate(-10deg) scale(1.02); } }
+@keyframes flowerSway7 { 0%, 100% { transform: translateX(-50%) rotate(-15deg) scale(1.05); } 50% { transform: translateX(-50%) rotate(-18deg) scale(1.05); } }
+@keyframes flowerSway8 { 0%, 100% { transform: translateX(-50%) rotate(-25deg) scale(0.99); } 50% { transform: translateX(-50%) rotate(-28deg) scale(0.99); } }
+@keyframes flowerSway9 { 0%, 100% { transform: translateX(-50%) rotate(-34deg) scale(1.08); } 50% { transform: translateX(-50%) rotate(-37deg) scale(1.08); } }
+
+@keyframes light-ans {
+  0% { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-1.6rem) translateX(-0.4rem); }
+  60% { opacity: 1; transform: translateY(-3.6rem) translateX(0.5rem); }
+  100% { opacity: 0; transform: translateY(-5.5rem) translateX(-0.2rem); filter: blur(0.5rem); }
+}
+
+@keyframes grow-flower-tree {
+  0% { height: 0; }
+}
+
+@keyframes blooming-flower {
+  0% { transform: scale(0); }
+}
